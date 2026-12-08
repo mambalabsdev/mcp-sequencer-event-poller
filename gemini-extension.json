@@ -1,0 +1,25 @@
+{
+  "name": "mcp-sequencer-event-poller",
+  "version": "1.0.3",
+  "description": "MCP server for Sequencer Event Poller. Replies, bounces, unsubscribes, meetings, and LinkedIn replies from your own Instantly, Smartlead, HeyReach, and lemlist accounts, one row per event. Read only. Runs on Apify.",
+  "mcpServers": {
+    "mcp-sequencer-event-poller": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-sequencer-event-poller"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "APIFY_TOKEN",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true
+    }
+  ]
+}
