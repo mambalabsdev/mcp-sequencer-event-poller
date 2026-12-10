@@ -1,0 +1,46 @@
+{
+  "name": "mamba-sequencer-event-poller",
+  "displayName": "Sequencer Event Poller",
+  "version": "1.0.3",
+  "description": "MCP server for Sequencer Event Poller. Replies, bounces, unsubscribes, meetings, and LinkedIn replies from your own Instantly, Smartlead, HeyReach, and lemlist accounts, one row per event. Read only. Runs on Apify.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/sequencer-event-poller",
+  "repository": "https://github.com/mambalabsdev/mcp-sequencer-event-poller",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "instantly",
+    "smartlead",
+    "heyreach",
+    "lemlist"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/sequencer-event-poller",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-sequencer-event-poller/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-sequencer-event-poller": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-sequencer-event-poller@1.0.3"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
