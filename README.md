@@ -21,7 +21,7 @@ An MCP server for the Mamba Labs Sequencer Event Poller actor on Apify. It reads
 
 ## What it does
 
-Pick a time window, for example the last 24 hours, and get every event from the sequencers you have keys for in one table: vendor, event type, when it happened, the lead's email, name, and company, the campaign, and the reply text where the vendor returns it. One free run summary row gives counts per vendor and event type and says whether each vendor was read, skipped, or refused the key. With only new events on, a scheduled run returns only events an earlier run has not returned.
+Pick a time window, for example the last 24 hours, and get every event from the sequencers you have keys for in one table: vendor, event type, when it happened, the lead's email, name, and company, the campaign, the reply text where the vendor returns it, the lead's email domain (`lead_domain`), and the event's age in hours (`hours_since_event`). One free run summary row gives counts per vendor and event type, says whether each vendor was read, skipped, or refused the key, and carries `next_since`, the window end to pass as `since` on the next call. With only new events on, a scheduled run returns only events an earlier run has not returned.
 
 The actor only reads. It never creates, edits, pauses, or sends anything in a sequencer, and it never creates a campaign.
 
